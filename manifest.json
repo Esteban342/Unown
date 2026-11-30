@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "Smart Grammar Assistant & Humanizer",
+  "name": "Unown",
   "version": "1.0.0",
-  "description": "Asistente con IA para corregir, parafrasear y humanizar texto.",
+  "description": "Asistente multi-IA para corregir, parafrasear y humanizar texto en cualquier web.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
     "contextMenus",
     "activeTab",
     "scripting",
     "debugger"
-
   ],
   "host_permissions": [
     "https://api.groq.com/*",
@@ -18,7 +22,6 @@
     "https://api.mistral.ai/*",
     "https://api.openai.com/*",
     "https://api.deepseek.com/*"
-    
   ],
   "background": {
     "service_worker": "src/background/index.js",
@@ -33,6 +36,11 @@
     }
   ],
   "action": {
-    "default_popup": "src/popup/index.html"
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }
