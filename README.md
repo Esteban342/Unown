@@ -1,6 +1,6 @@
-# Smart Grammar Assistant
+# Unown
 
-Smart Grammar Assistant es una extensión de Chrome (Manifest V3) que humaniza, parafrasea y corrige texto seleccionado en cualquier página web. Está construida en TypeScript y utiliza modelos de lenguaje para las tres tareas principales.
+Unown es una extensión de Chrome (Manifest V3) que humaniza, parafrasea y corrige texto seleccionado en cualquier página web. Está construida en TypeScript y utiliza modelos de lenguaje para las tres tareas principales.
 
 ## Estado del proyecto
 
@@ -160,4 +160,4 @@ Los cambios se integran a main mediante Pull Requests.
 
 ## Licencia
 
-MIT. Consultar el archivo LICENSE para mas detalles.
+GNU GPL v3. Consultar el archivo LICENSE para más detalles.

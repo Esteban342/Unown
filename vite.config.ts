@@ -12,6 +12,10 @@ export default defineConfig({
         {
           src: 'manifest.json',
           dest: '.'
+        },
+        {
+          src: 'icons/*',
+          dest: '.'
         }
       ]
     })
@@ -22,7 +26,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: resolve(__dirname, 'src/popup/index.html'),
-        background: resolve(__dirname, 'src/background/index.ts'),
+        background: resolve(__dirname, 'src/background/index.ts')
       },
       output: {
         entryFileNames: 'src/[name]/index.js',
