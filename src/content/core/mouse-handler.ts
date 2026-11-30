@@ -14,6 +14,7 @@ function log(...args: unknown[]): void {
 const SELECTION_READ_DELAY_MS = 150;
 
 let mousedownPos = { x: 0, y: 0 };
+let selectionTimer: number | null = null;
 
 export function rememberMousedown(x: number, y: number): void {
   mousedownPos = { x, y };
@@ -25,13 +26,19 @@ export function onMouseUp(event: MouseEvent): void {
     return;
   }
 
-  const { clientX, clientY } = event;
-  const immediateSelection = window.getSelection()?.toString().trim() || '';
+  if (selectionTimer !== null) {
+    window.clearTimeout(selectionTimer);
+    selectionTimer = null;
+  }
+
+  const { clientX, clientY, detail: clickCount } = event;
   const dragDistance = Math.hypot(clientX - mousedownPos.x, clientY - mousedownPos.y);
 
-  window.setTimeout(() => {
+  selectionTimer = window.setTimeout(() => {
+    selectionTimer = null;
+    const immediateSelection = window.getSelection()?.toString().trim() || '';
     if (IS_GOOGLE_DOCS) {
-      void handleGoogleDocsSelection(clientX, clientY, dragDistance);
+      handleGoogleDocsSelection(clientX, clientY, dragDistance, clickCount);
     } else {
       handleGenericSelection(clientX, clientY, immediateSelection, dragDistance);
     }
