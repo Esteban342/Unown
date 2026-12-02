@@ -13,11 +13,11 @@ const STYLES_ID = 'smart-assistant-styles-v3';
 
 export function ensureStyles(): void {
   const root = getOwnShadowRoot();
-  if (root.getElementById(STYLES_ID)) return;
 
-  const style = document.createElement('style');
-  style.id = STYLES_ID;
-  style.textContent = `
+  if (!root.getElementById(STYLES_ID)) {
+    const style = document.createElement('style');
+    style.id = STYLES_ID;
+    style.textContent = `
     /* ============ MENU FLOTANTE ============ */
     #${MENU_ID} {
       position: fixed !important;
@@ -420,18 +420,21 @@ export function ensureStyles(): void {
     }
     #${MODAL_ID} .sa-modal-btn.sa-primary:active { background: #5A4EE0 !important; }
   `;
+    root.appendChild(style);
+  }
 
-  root.appendChild(style);
-
-  // Si la pagina usa tema claro, anadimos los overrides.
+  // Re-evaluar siempre el tema actual de la pagina.
   const lightStyleId = STYLES_ID + '-light';
   const existingLight = root.getElementById(lightStyleId);
-  if (existingLight) existingLight.remove();
 
   if (detectTheme() === 'light') {
-    const lightStyle = document.createElement('style');
-    lightStyle.id = lightStyleId;
-    lightStyle.textContent = getLightThemeOverrides(MENU_ID, MODAL_ID);
-    root.appendChild(lightStyle);
+    if (!existingLight) {
+      const lightStyle = document.createElement('style');
+      lightStyle.id = lightStyleId;
+      lightStyle.textContent = getLightThemeOverrides(MENU_ID, MODAL_ID);
+      root.appendChild(lightStyle);
+    }
+  } else if (existingLight) {
+    existingLight.remove();
   }
 }

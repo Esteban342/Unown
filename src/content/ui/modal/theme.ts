@@ -22,41 +22,41 @@ function luminance(color: string): number | null {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 }
 
-function findBgUpwards(el: Element | null): string {
+function findVisibleBgUpwards(el: Element | null): number | null {
   let current: Element | null = el;
   let depth = 0;
-  while (current && depth < 5) {
+  while (current && depth < 20) {
     const bg = getComputedStyle(current).backgroundColor;
-    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+    const lum = luminance(bg);
+    if (lum !== null) return lum;
     current = current.parentElement;
     depth++;
   }
-  return '';
+  return null;
 }
 
 export function detectTheme(): Theme {
   try {
+    // 1. Revisar primero el color real en el centro de la pantalla (donde lee el usuario)
+    const centerEl = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+    const centerLum = findVisibleBgUpwards(centerEl);
+    if (centerLum !== null) return centerLum < 0.4 ? 'dark' : 'light';
+
+    // 2. Respaldo directo en body y html
+    const bodyLum = luminance(getComputedStyle(document.body).backgroundColor);
+    if (bodyLum !== null) return bodyLum < 0.4 ? 'dark' : 'light';
+
+    const htmlLum = luminance(getComputedStyle(document.documentElement).backgroundColor);
+    if (htmlLum !== null) return htmlLum < 0.4 ? 'dark' : 'light';
+
+    // 3. Solo si todo es transparente, revisar colorScheme
     const htmlScheme = getComputedStyle(document.documentElement).colorScheme || '';
     if (htmlScheme.includes('dark') && !htmlScheme.includes('light')) return 'dark';
 
     const bodyScheme = getComputedStyle(document.body).colorScheme || '';
     if (bodyScheme.includes('dark') && !bodyScheme.includes('light')) return 'dark';
 
-    const bodyBg = getComputedStyle(document.body).backgroundColor;
-    const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
-
-    const bodyLum = luminance(bodyBg);
-    if (bodyLum !== null) return bodyLum < 0.4 ? 'dark' : 'light';
-
-    const htmlLum = luminance(htmlBg);
-    if (htmlLum !== null) return htmlLum < 0.4 ? 'dark' : 'light';
-
-    const anyBg = findBgUpwards(document.body);
-    const anyLum = luminance(anyBg);
-    if (anyLum !== null) return anyLum < 0.4 ? 'dark' : 'light';
-
-    if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
-
+    // 4. Por defecto una web sin fondo oscuro es blanca
     return 'light';
   } catch {
     return 'light';
