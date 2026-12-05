@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="icons/icon128.png" width="72" alt="Unown logo" /> 
+  <img src="icons/icon128.png" width="72" alt="Unown logo" />   
   <h1>Unown</h1>
   <p>Extensión de Chrome / Edge (Manifest V3) para <strong>humanizar, parafrasear y corregir texto</strong> en cualquier página web usando múltiples proveedores de IA con respaldo automático.</p>
 </div>
